@@ -1,0 +1,166 @@
+/* ============================================================
+   Paleta oficial — Manual de Identidad Visual, Gobernación de Antioquia
+   Primarios: verde #018D38, verde oscuro #0B5640, blanco, verde
+   menta #3AF9A2 (uso exclusivo piezas digitales, según el manual).
+   Secundarios: azul #3561AB, celeste #8FCAF0, naranja #F28E18,
+   morado #8B4A97, dorado #B0942B — para diferenciar series de datos.
+   Tipografía: Poppins (Bold/Regular), la tipográfica institucional.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --verde: #018D38;
+  --verde-oscuro: #0B5640;
+  --verde-menta: #3AF9A2;
+  --blanco: #FFFFFF;
+
+  --azul-sec: #3561AB;
+  --celeste-sec: #8FCAF0;
+  --naranja-sec: #F28E18;
+  --morado-sec: #8B4A97;
+  --dorado-sec: #B0942B;
+
+  --gris-fondo: #F4F7F5;
+  --borde: #DCE6E0;
+
+  --estado-verde: #018D38;
+  --estado-amarillo: #F28E18;
+  --estado-rojo: #D93025;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  background: var(--gris-fondo);
+  color: #14261d;
+}
+
+.app-shell { display: flex; min-height: 100vh; }
+.app-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.app-content { padding: 20px 28px 48px; }
+
+/* ---------- Sidebar (verde oscuro institucional) ---------- */
+.sidebar {
+  width: 244px; background: var(--verde-oscuro); color: #fff; padding: 22px 12px;
+  display: flex; flex-direction: column; gap: 4px; flex-shrink: 0;
+}
+.sidebar-group { font-size: 11px; letter-spacing: .1em; opacity: .65; margin: 18px 8px 6px; font-weight: 600; }
+.sidebar-link {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px;
+  color: #d9ece2; text-decoration: none; font-size: 14px; font-weight: 500;
+}
+.sidebar-link:hover { background: rgba(255,255,255,.1); }
+.sidebar-link.active { background: var(--verde-menta); color: #08331f; font-weight: 700; }
+.sidebar-close, .sidebar-overlay { display: none; }
+
+@media (max-width: 900px) {
+  .sidebar { position: fixed; z-index: 50; left: -260px; top: 0; bottom: 0; transition: left .2s; }
+  .sidebar.open { left: 0; }
+  .sidebar-close { display: block; align-self: flex-end; cursor: pointer; margin-bottom: 10px; }
+  .sidebar-overlay { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 40; }
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  display: flex; align-items: center; gap: 16px; padding: 14px 24px; background: #fff;
+  border-bottom: 3px solid var(--verde-menta);
+}
+.header-title { font-weight: 800; color: var(--verde-oscuro); font-size: 14px; letter-spacing: .02em; }
+.header-subtitle { font-size: 12px; color: #567566; }
+.header-update { margin-left: auto; text-align: right; font-size: 12px; color: #567566; }
+.menu-btn { display: none; background: none; border: none; cursor: pointer; color: var(--verde-oscuro); }
+@media (max-width: 900px) { .menu-btn { display: block; } }
+
+/* ---------- Título de página: "cinta" verde curva estilo manual ---------- */
+.page-title {
+  display: inline-block;
+  font-size: 20px; font-weight: 700; color: #fff;
+  background: var(--verde-oscuro);
+  padding: 10px 26px 10px 16px;
+  border-radius: 0 18px 18px 0;
+  margin: 4px 0 20px;
+}
+.muted { color: #567566; font-size: 13px; }
+.back-link { display: inline-block; margin-bottom: 10px; color: var(--verde-oscuro); text-decoration: none; font-size: 13px; font-weight: 600; }
+
+.btn { border: none; border-radius: 8px; padding: 9px 18px; font-size: 14px; cursor: pointer; font-family: inherit; font-weight: 600; }
+.btn-primary { background: var(--verde); color: #fff; }
+.btn-primary:hover { background: var(--verde-oscuro); }
+.btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+.btn-secondary { background: #fff; border: 1px solid var(--borde); color: var(--verde-oscuro); }
+.btn-lg { padding: 12px 28px; font-size: 15px; }
+
+/* ---------- Filtros ---------- */
+.filters-bar {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;
+  background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 16px; margin-bottom: 20px;
+}
+.filter-field { display: flex; flex-direction: column; gap: 4px; min-width: 160px; }
+.filter-field label { font-size: 11px; letter-spacing: .06em; color: #567566; font-weight: 700; }
+.filter-field select, .filter-field input { padding: 8px 10px; border-radius: 6px; border: 1px solid var(--borde); font-size: 13px; font-family: inherit; }
+.filter-actions { display: flex; gap: 8px; margin-left: auto; }
+
+/* ---------- KPI ---------- */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.kpi-card { background: #fff; border: 1px solid var(--borde); border-top: 4px solid var(--verde); border-radius: 10px; padding: 16px; }
+.kpi-label { font-size: 11px; color: #567566; letter-spacing: .06em; margin-bottom: 6px; font-weight: 700; }
+.kpi-value { font-size: 26px; font-weight: 800; color: var(--verde-oscuro); }
+.kpi-variacion { font-size: 12px; margin-top: 4px; font-weight: 600; }
+.kpi-up { color: var(--estado-verde); }
+.kpi-down { color: var(--estado-rojo); }
+.kpi-flat { color: #567566; }
+
+/* ---------- Charts / panels ---------- */
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.chart-card, .panel { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+.chart-card h3, .panel h3 { margin: 0 0 12px; font-size: 15px; color: var(--verde-oscuro); font-weight: 700; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+.ranked-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--borde); font-size: 13px; }
+.ranked-row:last-child { border-bottom: none; }
+
+/* ---------- Tabla ---------- */
+.datatable-search { width: 100%; max-width: 320px; padding: 9px 12px; border: 1px solid var(--borde); border-radius: 8px; margin-bottom: 12px; font-size: 13px; font-family: inherit; }
+.table-scroll { overflow-x: auto; background: #fff; border: 1px solid var(--borde); border-radius: 10px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px; }
+.data-table th { background: var(--verde-oscuro); color: #fff; text-align: left; padding: 10px 12px; cursor: pointer; white-space: nowrap; font-weight: 600; }
+.data-table td { padding: 10px 12px; border-top: 1px solid var(--borde); }
+.data-table tr.clickable { cursor: pointer; }
+.data-table tr.clickable:hover { background: #F0F8F3; }
+.empty-cell { text-align: center; color: #567566; padding: 24px; }
+
+/* ---------- Badges / semáforo ---------- */
+.badge { padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.badge-verde { background: #E1F5E7; color: var(--estado-verde); }
+.badge-amarillo { background: #FDECD6; color: #9a5c00; }
+.badge-rojo { background: #FBE4E2; color: var(--estado-rojo); }
+.badge-abierto { background: #E1F5E7; color: var(--estado-verde); }
+.badge-cerrado { background: #E4E9E6; color: #4b5f54; }
+.badge-pendiente { background: #FDECD6; color: #9a5c00; }
+
+/* ---------- Forms ---------- */
+.form-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #3d5548; font-weight: 600; }
+.form-grid input, .form-grid textarea { padding: 9px 10px; border: 1px solid var(--borde); border-radius: 6px; font-size: 13px; font-family: inherit; }
+.form-grid .span-2 { grid-column: span 2; }
+.calc-preview { display: flex; align-items: center; gap: 12px; margin: 16px 0; font-size: 14px; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; font-size: 13px; }
+
+/* ---------- Alerts ---------- */
+.alert { padding: 10px 14px; border-radius: 8px; font-size: 13px; margin: 10px 0; font-weight: 500; }
+.alert-warning { background: #FDECD6; color: #7a4a00; }
+.alert-exito { background: #E1F5E7; color: #0b4a24; }
+.alert-error { background: #FBE4E2; color: #7f1d1d; }
+
+/* ---------- Loading / empty ---------- */
+.state-box { text-align: center; padding: 60px 20px; color: #567566; }
+.spinner { width: 32px; height: 32px; border: 3px solid var(--borde); border-top-color: var(--verde); border-radius: 50%; margin: 0 auto 14px; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Modal ---------- */
+.modal-overlay { position: fixed; inset: 0; background: rgba(6,26,17,.55); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.modal-box { background: #fff; border-radius: 10px; width: 90%; max-width: 480px; padding: 20px; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.modal-header h3 { color: var(--verde-oscuro); }
+.modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--verde-oscuro); }
